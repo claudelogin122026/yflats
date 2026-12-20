@@ -14,6 +14,13 @@
       "service": "yflats"
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "yflats-db",
+      "database_id": "c085c169-f403-4f27-9922-b7665ed5b189"
+    }
+  ],
   "observability": {
     "enabled": true
   }

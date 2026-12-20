@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import HeroTabs from '@/components/HeroTabs';
 import PropertyCard from '@/components/PropertyCard';
-import { properties } from '@/lib/properties';
+import { getPublishedListings } from '@/lib/listings';
 import { areas } from '@/lib/areas';
 import { site } from '@/lib/site';
 
@@ -17,7 +17,10 @@ const steps = [
   { n: 3, title: 'Viewings to completion', body: 'We handle viewings and offers, then chase the sale through to completion.', color: 'bg-green' },
 ];
 
-export default function Home() {
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+  const properties = await getPublishedListings();
   const latest = [...properties].filter((p) => p.status === 'For sale').sort((a, b) => a.addedDays - b.addedDays).slice(0, 3);
   return (
     <>

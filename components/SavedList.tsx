@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { useSaved } from '@/components/SavedProvider';
 import PropertyCard from '@/components/PropertyCard';
-import { properties } from '@/lib/properties';
+import type { Property } from '@/lib/properties';
 
-export default function SavedPage() {
+export default function SavedList({ properties }: { properties: Property[] }) {
   const { saved } = useSaved();
   const list = properties.filter((p) => saved.includes(p.slug));
   return (

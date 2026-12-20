@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { SavedProvider } from '@/components/SavedProvider';
 import { site } from '@/lib/site';
 
@@ -25,16 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <SavedProvider>
-          <a href="#main" className="visually-hidden">
-            Skip to content
-          </a>
-          <Header />
-          <div className="owner-bar">
-            yFlats is fully owned and operated by Nexbid. Please reach us at{' '}
-            <a href="mailto:sales@nexbid.uk">sales@nexbid.uk</a>
-          </div>
-          <main id="main">{children}</main>
-          <Footer />
+          {children}
         </SavedProvider>
       </body>
     </html>

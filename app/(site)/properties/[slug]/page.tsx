@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { properties, getProperty, formatPrice } from '@/lib/properties';
+import { formatPrice } from '@/lib/properties';
+import { getPublishedListing } from '@/lib/listings';
 import { getArea } from '@/lib/areas';
 import { site } from '@/lib/site';
 import EnquiryForm from '@/components/EnquiryForm';
@@ -9,13 +10,11 @@ import SaveButton from '@/components/SaveButton';
 
 type Params = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return properties.map((p) => ({ slug: p.slug }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const p = getProperty(slug);
+  const p = await getPublishedListing(slug);
   if (!p) return {};
   const area = getArea(p.area)?.name ?? '';
   return { title: `${p.title} for sale in ${area}, ${p.postcode}`, description: p.summary };
@@ -23,7 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function PropertyPage({ params }: Params) {
   const { slug } = await params;
-  const p = getProperty(slug);
+  const p = await getPublishedListing(slug);
   if (!p) notFound();
   const area = getArea(p.area);
 

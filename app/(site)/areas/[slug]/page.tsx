@@ -1,15 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { areas, getArea } from '@/lib/areas';
-import { properties } from '@/lib/properties';
+import { getArea } from '@/lib/areas';
+import { getPublishedListings } from '@/lib/listings';
 import PropertyCard from '@/components/PropertyCard';
 
 type Params = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return areas.map((a) => ({ slug: a.slug }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -21,7 +19,7 @@ export default async function AreaPage({ params }: Params) {
   const { slug } = await params;
   const a = getArea(slug);
   if (!a) notFound();
-  const homes = properties.filter((p) => p.area === a.slug);
+  const homes = (await getPublishedListings()).filter((p) => p.area === a.slug);
   return (
     <>
       <section className={`bg-${a.color}`} style={{ borderBottom: 'var(--line)' }}>

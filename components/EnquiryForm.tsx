@@ -73,6 +73,11 @@ export default function EnquiryForm({
           )}
         </div>
       ))}
+      <div aria-hidden="true" style={{ position: 'absolute', left: -9999, width: 1, height: 1, overflow: 'hidden' }}>
+        <label>
+          Leave this empty <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <label className="check" style={{ fontSize: 13 }}>
         <input type="checkbox" name="consent" required />
         <span>

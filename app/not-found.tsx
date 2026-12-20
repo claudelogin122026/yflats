@@ -1,8 +1,12 @@
 import Link from 'next/link';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
 export default function NotFound() {
   return (
-    <div className="container section stack" style={{ alignItems: 'flex-start' }}>
+    <>
+    <Header />
+    <main id="main" className="container section stack" style={{ alignItems: 'flex-start' }}>
       <h1 style={{ fontSize: 56 }}>
         <span className="highlight bg-orange">404</span>
       </h1>
@@ -10,6 +14,8 @@ export default function NotFound() {
       <Link href="/properties" className="btn btn-dark">
         Browse properties
       </Link>
-    </div>
+    </main>
+    <Footer />
+    </>
   );
 }

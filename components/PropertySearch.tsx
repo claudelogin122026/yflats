@@ -3,13 +3,13 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import PropertyCard from './PropertyCard';
-import { properties, type PropertyType } from '@/lib/properties';
+import type { Property, PropertyType } from '@/lib/properties';
 import { areas } from '@/lib/areas';
 
 const types: PropertyType[] = ['House', 'Flat', 'Bungalow'];
 const bedOpts = [0, 1, 2, 3, 4];
 
-export default function PropertySearch() {
+export default function PropertySearch({ properties }: { properties: Property[] }) {
   const params = useSearchParams();
   const [q, setQ] = useState(params.get('q') ?? '');
   const [area, setArea] = useState(params.get('area') ?? '');
@@ -35,7 +35,7 @@ export default function PropertySearch() {
     });
     list = [...list].sort((a, b) => (sort === 'high' ? b.price - a.price : sort === 'low' ? a.price - b.price : a.addedDays - b.addedDays));
     return list;
-  }, [q, area, min, max, beds, typeSel, includeSold, sort]);
+  }, [properties, q, area, min, max, beds, typeSel, includeSold, sort]);
 
   const toggleType = (t: PropertyType) => setTypeSel((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]));
   const reset = () => {

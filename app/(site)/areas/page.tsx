@@ -1,14 +1,17 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { areas } from '@/lib/areas';
-import { properties } from '@/lib/properties';
+import { getPublishedListings } from '@/lib/listings';
 
 export const metadata: Metadata = {
   title: 'Wolverhampton area guides',
   description: 'Local guides to Wolverhampton neighbourhoods, with homes for sale in each area.',
 };
 
-export default function AreasPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function AreasPage() {
+  const properties = await getPublishedListings();
   return (
     <div className="container section">
       <h1 style={{ fontSize: 'clamp(32px, 5vw, 50px)', marginBottom: 8 }}>
