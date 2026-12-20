@@ -29,6 +29,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Skip to content
           </a>
           <Header />
+          <div className="owner-bar">
+            yFlats is fully owned and operated by Nexbid. Please reach us at{' '}
+            <a href="mailto:sales@nexbid.uk">sales@nexbid.uk</a>
+          </div>
           <main id="main">{children}</main>
           <Footer />
         </SavedProvider>

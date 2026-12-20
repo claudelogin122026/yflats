@@ -156,3 +156,7 @@ textarea.input { height: auto; min-height: 120px; padding: 12px 14px; }
 .bg-white { background: var(--white); }
 .bg-ink { background: var(--ink); color: var(--white); }
 
+
+/* Ownership notice below the header */
+.owner-bar { background: var(--ink, #111); color: #fff; text-align: center; font-size: 14px; padding: 8px 16px; border-bottom: var(--line); }
+.owner-bar a { color: #ffd23f; font-weight: 700; text-decoration: underline; }
