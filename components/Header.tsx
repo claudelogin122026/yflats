@@ -34,6 +34,9 @@ export default function Header() {
           <Link href="/saved" className="saved-link" aria-label={`Saved properties (${saved.length})`}>
             <Heart filled={saved.length > 0} size={16} /> {saved.length}
           </Link>
+          <Link href="/admin/login" className="btn">
+            Login
+          </Link>
           <Link href="/valuation" className="btn bg-pink">
             Free valuation
           </Link>

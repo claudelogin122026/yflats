@@ -12,6 +12,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         yFlats is fully owned and operated by Nexbid. Please reach us at{' '}
         <a href="mailto:sales@nexbid.uk">sales@nexbid.uk</a>
       </div>
+      <div className="testing-bar" role="note">
+        This website is under construction and in testing.
+      </div>
       <main id="main">{children}</main>
       <Footer />
     </>

@@ -31,6 +31,9 @@ export default function AdminShell({ admin, active, newEnquiries, children }: { 
           </div>
         </div>
       </header>
+      <div className="testing-bar" role="note">
+        This website is under construction and in testing.
+      </div>
       <main id="main" className="admin-main">{children}</main>
     </div>
   );

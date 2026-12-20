@@ -206,3 +206,6 @@ textarea.input { height: auto; min-height: 120px; padding: 12px 14px; }
 .admin-details dd { margin: 0; font-weight: 600; }
 .admin-list { list-style: none; margin: 0; padding: 0; }
 .admin-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ddd; }
+
+/* Testing notice below the ownership notice (all pages except admin sign-in) */
+.testing-bar { background: #ff8a1f; color: #111; text-align: center; font-size: 14px; font-weight: 700; padding: 6px 16px; border-bottom: var(--line); }

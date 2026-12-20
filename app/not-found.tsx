@@ -6,6 +6,9 @@ export default function NotFound() {
   return (
     <>
     <Header />
+    <div className="testing-bar" role="note">
+      This website is under construction and in testing.
+    </div>
     <main id="main" className="container section stack" style={{ alignItems: 'flex-start' }}>
       <h1 style={{ fontSize: 56 }}>
         <span className="highlight bg-orange">404</span>
